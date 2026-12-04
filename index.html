@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widiani Safitri | Portofolio TKJ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            darkBg: '#060714',
+            cardBg: '#0e1129',
+            nCyan: '#00f3ff',
+            nMagenta: '#ff00ea',
+            nPurple: '#9d00ff'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #060714; color: #f8fafc; overflow-x: hidden; }
+    /* Latar Grid Neon Bergerak */
+    .grid-bg {
+      background-image: linear-gradient(to right, rgba(0,243,255,.07) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,0,234,.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+      animation: panGrid 16s linear infinite;
+    }
+    @keyframes panGrid { to { background-position: 36px 36px; } }
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes pulseGlow { 0%,100% { filter: drop-shadow(0 0 10px rgba(0,243,255,.6)); } 50% { filter: drop-shadow(0 0 22px rgba(255,0,234,.8)); } }
+    @keyframes gradFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .float-el { animation: floatY 3.8s ease-in-out infinite; }
+    .pulse-neon { animation: pulseGlow 3s ease-in-out infinite; }
+    .neon-text {
+      background: linear-gradient(90deg, #00f3ff, #9d00ff, #ff00ea, #00f3ff);
+      background-size: 250% 250%;
+      animation: gradFlow 5s ease infinite;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .ring-cyan { border-color: #00f3ff; box-shadow: 0 0 25px rgba(0,243,255,.65); }
+    .ring-magenta { border-color: #ff00ea; box-shadow: 0 0 25px rgba(255,0,234,.65); }
+    .ring-purple { border-color: #9d00ff; box-shadow: 0 0 25px rgba(157,0,255,.7); }
+    .card-hover { transition: .25s ease; }
+    .card-hover:hover { transform: translateY(-4px); border-color: #00f3ff; box-shadow: 0 8px 25px -5px rgba(0,243,255,.3); }
+  </style>
+</head>
+<body class="font-sans antialiased">
+  <!-- Efek Latar -->
+  <div class="fixed inset-0 grid-bg -z-20 pointer-events-none"></div>
+  <div class="fixed -top-16 -left-16 w-72 h-72 bg-nCyan/20 rounded-full blur-3xl -z-10 animate-pulse"></div>
+  <div class="fixed bottom-0 -right-16 w-80 h-80 bg-nMagenta/15 rounded-full blur-3xl -z-10 animate-pulse"></div>
+
+  <!-- Navigasi Ringkas -->
+  <header class="sticky top-0 z-30 bg-darkBg/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#top" class="font-extrabold tracking-wider text-sm sm:text-base neon-text">WIDIANI.TKJ</a>
+      <nav class="flex gap-4 sm:gap-6 text-xs sm:text-sm text-slate-300">
+        <a href="#keahlian" class="hover:text-nCyan transition">Keahlian</a>
+        <a href="#proyek" class="hover:text-nPurple transition">Proyek</a>
+        <a href="#kontak" class="hover:text-nMagenta transition">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 py-8 sm:py-12 space-y-12">
+    <!-- Hero & Foto Profil Editable -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-cardBg border border-nCyan/50 text-nCyan text-xs font-semibold float-el">
+          ⚡ Teknik Komputer & Jaringan (TKJ)
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+          Halo, Saya <span class="neon-text">Widiani Safitri</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Siswi jurusan <strong class="text-white">Teknik Komputer dan Jaringan (TKJ)</strong> yang berfokus pada konfigurasi router MikroTik & Cisco, instalasi Fiber Optik & LAN, administrasi Linux Server, serta troubleshooting jaringan.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="https://wa.me/6289635665623" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-nCyan via-nPurple to-nMagenta text-white font-bold text-sm shadow-lg shadow-nMagenta/25 hover:opacity-90 transition">
+            Hubungi WhatsApp
+          </a>
+          <a href="#proyek" class="px-5 py-2.5 rounded-xl bg-cardBg border border-white/15 hover:border-nCyan text-sm font-semibold transition">
+            Lihat Praktik TKJ
+          </a>
+        </div>
+      </div>
+
+      <!-- Kartu Foto Profil -->
+      <div class="md:col-span-5 flex justify-center">
+        <div class="bg-cardBg/90 border border-white/10 rounded-3xl p-6 flex flex-col items-center gap-4 w-full max-w-xs">
+          <div id="photoFrame" class="w-44 h-44 sm:w-48 sm:h-48 rounded-full border-4 ring-cyan overflow-hidden bg-slate-900 pulse-neon">
+            <img id="profileImg"
+                 src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80.jpg"
+                 onerror="this.src='https://placehold.co/400x400/0e1129/00f3ff?text=Widiani+TKJ'"
+                 alt="Foto Profil Widiani Safitri"
+                 class="w-full h-full object-cover transition duration-150" />
+          </div>
+          <div class="text-center">
+            <h2 class="font-bold text-base text-white">Widiani Safitri</h2>
+            <p class="text-xs text-nCyan">Network & SysAdmin TKJ</p>
+          </div>
+          <button id="editBtn" type="button" class="w-full py-2 px-4 rounded-xl bg-nCyan/15 hover:bg-nCyan/25 border border-nCyan/60 text-nCyan text-xs font-bold transition">
+            ✏️ Edit Foto Profil
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian TKJ -->
+    <section id="keahlian" class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+        <span class="text-nCyan">#</span> Keahlian Utama TKJ
+      </h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-center">
+        <div class="card-hover bg-cardBg border border-white/10 rounded-2xl p-4 space-y-1.5">
+          <div class="text-2xl">🔀</div>
+          <p class="font-bold text-sm text-nCyan">MikroTik</p>
+          <p class="text-[11px] text-slate-400">VLAN, Hotspot, NAT, Bandwidth</p>
+        </div>
+        <div class="card-hover bg-cardBg border border-white/10 rounded-2xl p-4 space-y-1.5">
+          <div class="text-2xl">🌐</div>
+          <p class="font-bold text-sm text-nMagenta">Cisco</p>
+          <p class="text-[11px] text-slate-400">Routing, Switching & Topologi</p>
+        </div>
+        <div class="card-hover bg-cardBg border border-white/10 rounded-2xl p-4 space-y-1.5">
+          <div class="text-2xl">🐧</div>
+          <p class="font-bold text-sm text-purple-300">Linux Server</p>
+          <p class="text-[11px] text-slate-400">Debian CLI, DNS, Web & SSH</p>
+        </div>
+        <div class="card-hover bg-cardBg border border-white/10 rounded-2xl p-4 space-y-1.5">
+          <div class="text-2xl">💡</div>
+          <p class="font-bold text-sm text-nCyan">Fiber Optik</p>
+          <p class="text-[11px] text-slate-400">Splicing, ODP & Redaman OPM</p>
+        </div>
+        <div class="card-hover bg-cardBg border border-white/10 rounded-2xl p-4 space-y-1.5 col-span-2 sm:col-span-1">
+          <div class="text-2xl">🔌</div>
+          <p class="font-bold text-sm text-nMagenta">Crimping LAN</p>
+          <p class="text-[11px] text-slate-400">Straight, Cross & LAN Tester</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyek & Pengalaman Praktik -->
+    <section id="proyek" class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+        <span class="text-nMagenta">#</span> Proyek & Pengalaman Praktik
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="card-hover bg-cardBg border border-white/10 rounded-2xl p-5 space-y-2">
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-nCyan/15 text-nCyan">RouterOS</span>
+          <h3 class="font-bold text-base">Manajemen Hotspot & Firewall MikroTik</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Konfigurasi gateway internet, pembagian bandwidth user dengan Simple Queue, serta blokir situs berbahaya.</p>
+        </article>
+        <article class="card-hover bg-cardBg border border-white/10 rounded-2xl p-5 space-y-2">
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-nMagenta/15 text-nMagenta">Infrastruktur</span>
+          <h3 class="font-bold text-base">Instalasi Jaringan LAN & Fiber Optik</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Pemasangan kabel UTP & penyambungan core Fiber Optik untuk koneksi antar ruang laboratorium komputer.</p>
+        </article>
+        <article class="card-hover bg-cardBg border border-white/10 rounded-2xl p-5 space-y-2">
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-nPurple/25 text-purple-300">SysAdmin</span>
+          <h3 class="font-bold text-base">Administrasi Server Debian Linux</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">Membangun DNS Server (Bind9), Web Server Apache/Nginx, serta remote server aman via SSH.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Kontak & Sosial Media -->
+    <section id="kontak" class="bg-cardBg/90 border border-white/10 rounded-3xl p-6 space-y-4">
+      <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+        <span class="text-nCyan">#</span> Kontak & Sosial Media
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+        <a href="https://wa.me/6289635665623" target="_blank" rel="noopener" class="card-hover p-3.5 rounded-2xl bg-darkBg border border-white/10 flex items-center justify-between">
+          <div><p class="text-[11px] text-slate-400">WhatsApp / No HP</p><p class="font-bold">089635665623</p></div>
+          <span class="text-nCyan font-bold">💬</span>
+        </a>
+        <a href="mailto:safitriw718@gmail.com" class="card-hover p-3.5 rounded-2xl bg-darkBg border border-white/10 flex items-center justify-between">
+          <div class="min-w-0"><p class="text-[11px] text-slate-400">Email</p><p class="font-bold truncate">safitriw718@gmail.com</p></div>
+          <span class="text-nMagenta font-bold">✉️</span>
+        </a>
+        <a href="https://www.tiktok.com/@wh0opss__?_r=1&_t=ZS-9Bw0pKTAGP7" target="_blank" rel="noopener" class="card-hover p-3.5 rounded-2xl bg-darkBg border border-white/10 flex items-center justify-between">
+          <div><p class="text-[11px] text-slate-400">TikTok</p><p class="font-bold">@wh0opss__</p></div>
+          <span class="text-nCyan font-bold">↗</span>
+        </a>
+        <a href="https://www.instagram.com/wdysftrr_?cnvx=MWhyc2ZheWE3dTU3dg==" target="_blank" rel="noopener" class="card-hover p-3.5 rounded-2xl bg-darkBg border border-white/10 flex items-center justify-between">
+          <div><p class="text-[11px] text-slate-400">Instagram</p><p class="font-bold">@wdysftrr_</p></div>
+          <span class="text-nMagenta font-bold">↗</span>
+        </a>
+        <a href="https://youtube.com/@wdysftrr?si" target="_blank" rel="noopener" class="card-hover p-3.5 rounded-2xl bg-darkBg border border-white/10 flex items-center justify-between sm:col-span-2">
+          <div><p class="text-[11px] text-slate-400">YouTube</p><p class="font-bold">@wdysftrr</p></div>
+          <span class="text-purple-300 font-bold">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-4 text-center text-xs text-slate-400">
+    © 2026 Widiani Safitri • Portofolio Teknik Komputer & Jaringan
+  </footer>
+
+  <!-- Modal Edit Foto Profil -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-cardBg border border-nCyan/50 rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base">Edit Foto Profil</h3>
+        <button id="closeBtn" type="button" class="text-slate-400 hover:text-white px-2">✕</button>
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-xs text-slate-300">Unggah Foto dari Perangkat</label>
+        <input id="fileInput" type="file" accept="image/*" class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-nCyan/20 file:text-nCyan file:font-semibold cursor-pointer" />
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-xs text-slate-300">Atau Ganti Link URL (.jpg / HTTPS)</label>
+        <div class="flex gap-2">
+          <input id="urlInput" type="url" placeholder="https://contoh.com/foto.jpg" class="w-full px-3 py-2 rounded-xl bg-darkBg border border-white/15 focus:border-nCyan outline-none text-xs" />
+          <button id="urlBtn" type="button" class="px-3.5 py-2 rounded-xl bg-nPurple/30 border border-nPurple text-xs font-bold">Pakai</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <label class="space-y-1">
+          <div class="flex justify-between text-slate-400"><span>Zoom</span><span id="zVal">100%</span></div>
+          <input id="zoomRange" type="range" min="100" max="180" value="100" class="w-full accent-nCyan" />
+        </label>
+        <label class="space-y-1">
+          <div class="flex justify-between text-slate-400"><span>Kecerahan</span><span id="bVal">100%</span></div>
+          <input id="brightRange" type="range" min="60" max="150" value="100" class="w-full accent-nMagenta" />
+        </label>
+      </div>
+
+      <div class="space-y-1">
+        <label class="text-xs text-slate-300">Warna Bingkai Neon</label>
+        <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+          <button type="button" data-ring="ring-cyan" class="ring-opt py-1.5 rounded-xl bg-nCyan/15 text-nCyan border border-nCyan">Cyan</button>
+          <button type="button" data-ring="ring-magenta" class="ring-opt py-1.5 rounded-xl bg-nMagenta/15 text-nMagenta border border-nMagenta">Magenta</button>
+          <button type="button" data-ring="ring-purple" class="ring-opt py-1.5 rounded-xl bg-nPurple/20 text-purple-300 border border-nPurple">Ungu</button>
+        </div>
+      </div>
+
+      <p id="statusTxt" class="text-xs text-nCyan min-h-[1rem]"></p>
+
+      <div class="flex justify-between pt-1">
+        <button id="resetBtn" type="button" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-nMagenta/20 text-xs text-slate-300 border border-white/10">Reset</button>
+        <button id="saveBtn" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-r from-nCyan to-nMagenta text-white font-bold text-xs">Simpan & Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_IMG = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80.jpg";
+    const KEY = "widiani_tkj_photo_cfg";
+
+    const modal = document.getElementById("editModal");
+    const img = document.getElementById("profileImg");
+    const frame = document.getElementById("photoFrame");
+    const zoomEl = document.getElementById("zoomRange");
+    const brightEl = document.getElementById("brightRange");
+    const statusTxt = document.getElementById("statusTxt");
+
+    let state = { src: DEFAULT_IMG, zoom: 100, bright: 100, ring: "ring-cyan" };
+
+    function render() {
+      img.src = state.src;
+      img.style.transform = `scale(${state.zoom / 100})`;
+      img.style.filter = `brightness(${state.bright}%)`;
+      zoomEl.value = state.zoom;
+      brightEl.value = state.bright;
+      document.getElementById("zVal").textContent = state.zoom + "%";
+      document.getElementById("bVal").textContent = state.bright + "%";
+      frame.classList.remove("ring-cyan", "ring-magenta", "ring-purple");
+      frame.classList.add(state.ring);
+    }
+
+    function saveState(msg = "") {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      if (msg) statusTxt.textContent = msg;
+    }
+
+    // Muat pengaturan tersimpan
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if (saved && saved.src) state = { ...state, ...saved };
+    } catch (e) {}
+    render();
+
+    const setModal = (open) => {
+      modal.classList.toggle("hidden", !open);
+      modal.classList.toggle("flex", open);
+    };
+
+    document.getElementById("editBtn").onclick = () => { statusTxt.textContent = ""; setModal(true); };
+    document.getElementById("closeBtn").onclick = () => setModal(false);
+    document.getElementById("saveBtn").onclick = () => { saveState(); setModal(false); };
+    modal.onclick = (e) => { if (e.target === modal) setModal(false); };
+
+    document.getElementById("fileInput").onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => { state.src = ev.target.result; render(); saveState("Foto dari perangkat berhasil dipasang!"); };
+      reader.readAsDataURL(file);
+    };
+
+    document.getElementById("urlBtn").onclick = () => {
+      const val = document.getElementById("urlInput").value.trim();
+      if (!val) return;
+      state.src = val;
+      render();
+      saveState("URL foto diperbarui!");
+    };
+
+    zoomEl.oninput = () => { state.zoom = +zoomEl.value; render(); saveState(); };
+    brightEl.oninput = () => { state.bright = +brightEl.value; render(); saveState(); };
+
+    document.querySelectorAll(".ring-opt").forEach((b) => {
+      b.onclick = () => { state.ring = b.dataset.ring; render(); saveState("Warna bingkai diperbarui!"); };
+    });
+
+    document.getElementById("resetBtn").onclick = () => {
+      state = { src: DEFAULT_IMG, zoom: 100, bright: 100, ring: "ring-cyan" };
+      document.getElementById("fileInput").value = "";
+      document.getElementById("urlInput").value = "";
+      render();
+      saveState("Foto dikembalikan ke pengaturan awal.");
+    };
+  </script>
+</body>
+</html>
